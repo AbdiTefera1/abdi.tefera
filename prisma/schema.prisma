@@ -1,0 +1,110 @@
+// prisma/schema.prisma
+// Database: SQLite (file-based, zero config)
+// ORM: Prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ── Hero ─────────────────────────────────────────────────────
+// Single-row table (id always = 1)
+model Hero {
+  id       Int    @id @default(autoincrement())
+  name     String
+  title    String
+  location String
+  email    String
+  phone    String
+  linkedin String
+  github   String
+  summary  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Skills ───────────────────────────────────────────────────
+model Skill {
+  id       Int    @id @default(autoincrement())
+  category String
+  items    String
+  order    Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Experience ────────────────────────────────────────────────
+model Experience {
+  id         Int    @id @default(autoincrement())
+  role       String
+  company    String
+  companyUrl String @default("")
+  period     String
+  desc       String
+  order      Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Projects ──────────────────────────────────────────────────
+model Project {
+  id        Int    @id @default(autoincrement())
+  name      String
+  tech      String
+  desc      String
+  githubUrl String @default("")
+  liveUrl   String @default("")
+  order     Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Education ─────────────────────────────────────────────────
+model Education {
+  id        Int    @id @default(autoincrement())
+  degree    String
+  school    String
+  schoolUrl String @default("")
+  period    String
+  detail    String
+  order     Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Certifications ────────────────────────────────────────────
+model Certification {
+  id            Int    @id @default(autoincrement())
+  title         String
+  org           String
+  year          String @default("")
+  credentialUrl String @default("")
+  order         Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Blog Posts ────────────────────────────────────────────────
+model Post {
+  id       Int    @id @default(autoincrement())
+  category String // "Tech" | "Science" | "Engineering" | "Artistic" | "Philosophy"
+  title    String
+  excerpt  String
+  date     String
+  readTime String
+  body     String
+  tags     String // JSON array stored as string e.g. '["React","Node"]'
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

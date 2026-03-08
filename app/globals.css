@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom properties ───────────────────────────────────── */
+:root {
+  --accent: #63d3b4;
+  --accent-dim: #3d8a77;
+  --bg-base: #080a10;
+  --bg-card: rgba(255, 255, 255, 0.03);
+}
+
+/* ── Base resets ─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0c0e18; }
+::-webkit-scrollbar-thumb { background: #2a2d3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d4a; }
+
+/* ── Form elements ───────────────────────────────────────── */
+input, textarea, select {
+  color-scheme: dark;
+  font-family: var(--font-body), sans-serif;
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+/* ── Utility: clamp heading ──────────────────────────────── */
+.text-hero {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.text-blog-hero {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* ── Gradient bg orbs ────────────────────────────────────── */
+.bg-orb-tl {
+  position: fixed;
+  top: -10%;
+  left: -5%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 211, 180, 0.06) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.bg-orb-br {
+  position: fixed;
+  bottom: 20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 168, 154, 0.05) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* ── Grid texture ────────────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(99, 211, 180, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 211, 180, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Line clamp ──────────────────────────────────────────── */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeup {
+  animation: fadeUp 0.5s ease forwards;
+}
