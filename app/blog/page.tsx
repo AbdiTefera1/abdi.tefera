@@ -9,19 +9,18 @@ export default function BlogPage() {
   const { data } = usePortfolio();
 
   return (
-    <div className="min-h-screen bg-[#06080f] text-slate-300">
-      {/* Grid bg */}
-      <div className="fixed inset-0 bg-grid pointer-events-none" />
+    <div className="min-h-screen bg-bgbase text-slate-300">
+      {/* Grid bg removed */}
 
       {/* Hero Header */}
-      <div className="relative overflow-hidden" style={{ background: "linear-gradient(180deg, #0a0e1a 0%, #06080f 100%)" }}>
+      <div className="relative overflow-hidden" style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)" }}>
         {/* Glow */}
         <div
           className="absolute pointer-events-none"
           style={{
             top: -80, left: "50%", transform: "translateX(-50%)",
             width: 700, height: 400,
-            background: "radial-gradient(ellipse, rgba(99,211,180,0.07) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(198,1,23,0.07) 0%, transparent 70%)",
             filter: "blur(30px)",
           }}
         />
@@ -31,22 +30,22 @@ export default function BlogPage() {
           <div className="flex items-center justify-between mb-12">
             <Link
               href="/"
-              className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors no-underline"
+              className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors no-underline"
             >
-              <span className="text-emerald-400">←</span> Portfolio
+              <span className="text-primary">←</span> Portfolio
             </Link>
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
+              <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
               <span className="text-[11px] text-slate-600 uppercase tracking-[0.2em]">Thoughts & Notes</span>
             </div>
           </div>
 
           {/* Heading */}
           <div className="max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-emerald-400 mb-4">Blog / Writing</p>
-            <h1 className="font-display text-blog-hero leading-[1.05] text-white" style={{ letterSpacing: "-0.02em" }}>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-primary mb-4">Blog / Writing</p>
+            <h1 className="font-display text-blog-hero leading-[1.05] text-slate-900" style={{ letterSpacing: "-0.02em" }}>
               Thoughts at the<br />
-              <em className="italic text-emerald-400">intersection</em>
+              <em className="italic text-primary">intersection</em>
             </h1>
             <p className="mt-4 text-sm text-slate-500 max-w-xl leading-relaxed">
               Tech, science, engineering, philosophy, and art — dispatches from a mind that refuses to specialize.

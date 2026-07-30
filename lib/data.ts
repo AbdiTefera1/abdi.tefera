@@ -1,7 +1,7 @@
 import { PortfolioData, CategoryConfig, BlogCategory } from "@/types";
 
 export const CATEGORIES: Record<BlogCategory, CategoryConfig> = {
-  Tech:        { color: "#63d3b4", bg: "rgba(99,211,180,0.10)",  tw: "text-emerald-400",   bgTw: "bg-emerald-400/10",  icon: "⟨/⟩" },
+  Tech:        { color: "#c60117", bg: "rgba(198,1,23,0.10)",  tw: "text-primary",   bgTw: "bg-primary/10",  icon: "⟨/⟩" },
   Science:     { color: "#7eb8f7", bg: "rgba(126,184,247,0.10)", tw: "text-blue-400",      bgTw: "bg-blue-400/10",     icon: "⚛" },
   Engineering: { color: "#f5a623", bg: "rgba(245,166,35,0.10)",  tw: "text-amber-400",     bgTw: "bg-amber-400/10",    icon: "⚙" },
   Artistic:    { color: "#e86bb5", bg: "rgba(232,107,181,0.10)", tw: "text-pink-400",      bgTw: "bg-pink-400/10",     icon: "✦" },

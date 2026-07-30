@@ -13,7 +13,9 @@ const config: Config = {
         body:    ["var(--font-body)", "sans-serif"],
       },
       colors: {
-        accent: "#63d3b4",
+        primary: "#c60117",
+        secondary: "#9b0002",
+        bgbase: "#ffffff",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

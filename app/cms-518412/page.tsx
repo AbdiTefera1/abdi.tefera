@@ -28,13 +28,13 @@ export default function CMSPage() {
   });
 
   return (
-    <div className="bg-[#080a10] min-h-screen font-body flex h-screen overflow-hidden">
+    <div className="bg-slate-50 min-h-screen font-body flex h-screen overflow-hidden">
 
       {/* ── Sidebar ─────────────────────────────────────── */}
-      <aside className="w-56 shrink-0 flex flex-col bg-[#0c0e18] border-r border-slate-800/60">
-        <div className="p-5 border-b border-slate-800/60">
+      <aside className="w-56 shrink-0 flex flex-col bg-white border-r border-slate-200">
+        <div className="p-5 border-b border-slate-200">
           <p className="text-[11px] text-slate-600 uppercase tracking-wider mb-1">Portfolio CMS</p>
-          <p className="font-display font-bold text-emerald-400">Abdi Tefera</p>
+          <p className="font-display font-bold text-primary">Abdi Tefera</p>
           {loading && <p className="text-[10px] text-slate-600 mt-1 animate-pulse">Loading…</p>}
         </div>
 
@@ -46,7 +46,7 @@ export default function CMSPage() {
               className={[
                 "w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all duration-150 cursor-pointer border-0",
                 active === s.key
-                  ? "bg-emerald-400/10 text-emerald-400 font-semibold border-l-[3px] border-emerald-400"
+                  ? "bg-primary/10 text-primary font-semibold border-l-[3px] border-primary"
                   : "text-slate-500 hover:text-slate-300 border-l-[3px] border-transparent",
               ].join(" ")}
             >
@@ -58,22 +58,22 @@ export default function CMSPage() {
         <div className="p-3 flex flex-col gap-2">
           <button
             onClick={reload}
-            className="w-full text-center text-xs py-2 rounded-lg text-slate-500 bg-slate-800/40 border border-slate-700/40 hover:text-slate-300 transition-colors cursor-pointer border-0"
+            className="w-full text-center text-xs py-2 rounded-lg text-slate-500 bg-white border border-slate-200 hover:text-slate-900 transition-colors cursor-pointer border-0"
           >
             ↻ Refresh Data
           </button>
-          <Link href="/blog" className="w-full text-center text-sm py-2 rounded-xl text-emerald-400 bg-emerald-400/6 border border-emerald-400/20 hover:bg-emerald-400/12 transition-colors no-underline font-semibold">
+          <Link href="/blog" className="w-full text-center text-sm py-2 rounded-xl text-primary bg-primary/6 border border-primary/20 hover:bg-primary/12 transition-colors no-underline font-semibold">
             ✦ View Blog
           </Link>
-          <Link href="/" className="w-full text-center text-sm py-2.5 rounded-xl font-bold text-slate-950 no-underline hover:opacity-90 transition-opacity"
-            style={{ background: "linear-gradient(135deg, #63d3b4, #3d8a77)" }}>
+          <Link href="/" className="w-full text-center text-sm py-2.5 rounded-xl font-bold text-white no-underline hover:opacity-90 transition-opacity"
+            style={{ background: "linear-gradient(135deg, #c60117, #9b0002)" }}>
             ← Portfolio
           </Link>
         </div>
       </aside>
 
       {/* ── Main ────────────────────────────────────────── */}
-      <main className="flex-1 overflow-y-auto p-8 text-slate-300">
+      <main className="flex-1 overflow-y-auto p-8 text-slate-700">
         <div className="max-w-2xl mx-auto">
 
           {error && (
@@ -83,12 +83,12 @@ export default function CMSPage() {
             </div>
           )}
 
-          <h1 className="font-display text-2xl text-white mb-1">
+          <h1 className="font-display text-2xl text-slate-900 mb-1">
             {CMS_SECTIONS.find((s) => s.key === active)?.label}
           </h1>
           <p className="text-sm text-slate-600 mb-6">Changes are saved directly to the SQLite database via API.</p>
 
-          <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6">
 
             {/* ── Hero ──────────────────────────────────── */}
             {active === "hero" && (
@@ -193,7 +193,7 @@ export default function CMSPage() {
           </div>
 
           {/* API reference */}
-          <div className="mt-6 p-4 rounded-xl bg-slate-900/40 border border-slate-800/60">
+          <div className="mt-6 p-4 rounded-xl bg-white border border-slate-200">
             <p className="text-[11px] text-slate-600 uppercase tracking-widest mb-3 font-semibold">REST API Endpoints</p>
             <div className="flex flex-col gap-1">
               {[
@@ -215,7 +215,7 @@ export default function CMSPage() {
                 "PUT  /api/posts/:id",
                 "DELETE /api/posts/:id",
               ].map((ep) => (
-                <code key={ep} className="text-[11px] text-emerald-400/70 font-mono">{ep}</code>
+                <code key={ep} className="text-[11px] text-primary/70 font-mono">{ep}</code>
               ))}
             </div>
           </div>

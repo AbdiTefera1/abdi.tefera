@@ -6,8 +6,8 @@ import { CATEGORIES } from "@/lib/data";
 export function SectionTitle({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-center gap-3 mb-6">
-      <h2 className="font-display text-2xl font-bold text-white whitespace-nowrap">{children}</h2>
-      <div className="flex-1 h-px bg-gradient-to-r from-emerald-400/40 to-transparent" />
+      <h2 className="font-display text-2xl font-bold text-slate-900 whitespace-nowrap">{children}</h2>
+      <div className="flex-1 h-px bg-gradient-to-r from-primary/40 to-transparent" />
     </div>
   );
 }
@@ -22,8 +22,8 @@ export function GlassCard({
     <div
       onClick={onClick}
       className={[
-        "rounded-2xl p-5 bg-white/[0.03] border border-white/[0.07] transition-all duration-200",
-        hover ? "cursor-pointer hover:-translate-y-0.5 hover:border-emerald-400/20 hover:shadow-xl hover:shadow-black/30" : "",
+        "rounded-2xl p-5 bg-white border border-slate-200 transition-all duration-200",
+        hover ? "cursor-pointer hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-xl hover:shadow-black/30" : "",
         onClick ? "cursor-pointer" : "",
         className,
       ].join(" ")}
@@ -52,8 +52,8 @@ export function CategoryBadge({ cat, small }: { cat: BlogCategory; small?: boole
 
 // ── Inline Tag ────────────────────────────────────────────────
 export function Tag({ children, cat }: { children: ReactNode; cat?: BlogCategory }) {
-  const color = cat ? CATEGORIES[cat].color : "#63d3b4";
-  const bg    = cat ? CATEGORIES[cat].bg    : "rgba(99,211,180,0.10)";
+  const color = cat ? CATEGORIES[cat].color : "#c60117";
+  const bg    = cat ? CATEGORIES[cat].bg    : "rgba(198,1,23,0.10)";
   return (
     <span
       className="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full mr-1 mb-1"
@@ -75,10 +75,10 @@ export function Btn({
   const base = "inline-flex items-center gap-1.5 font-semibold rounded-lg transition-all duration-200 cursor-pointer border-0";
   const size = small ? "px-3 py-1 text-xs" : "px-4 py-2 text-sm";
   const variants: Record<BtnVariant, string> = {
-    primary: "bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 hover:opacity-90",
-    ghost:   "bg-emerald-400/10 text-emerald-400 border border-emerald-400/25 hover:bg-emerald-400/20",
+    primary: "bg-gradient-to-br from-primary to-secondary text-white hover:opacity-90",
+    ghost:   "bg-primary/10 text-primary border border-primary/25 hover:bg-primary/20",
     danger:  "bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20",
-    dark:    "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white",
+    dark:    "bg-black/5 text-slate-700 border border-black/10 hover:bg-black/10 hover:text-slate-900",
   };
   return (
     <button onClick={onClick} className={`${base} ${size} ${variants[variant]} ${className}`}>
@@ -95,8 +95,8 @@ export function LinkBtn({
 }) {
   if (!href) return null;
   const styles = {
-    ghost: "bg-emerald-400/8 text-emerald-400 border border-emerald-400/25 hover:bg-emerald-400/16",
-    dark:  "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white",
+    ghost: "bg-primary/10 text-primary border border-primary/25 hover:bg-primary/20",
+    dark:  "bg-black/5 text-slate-700 border border-black/10 hover:bg-black/10 hover:text-slate-900",
   };
   return (
     <a
@@ -158,10 +158,10 @@ export function Modal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className={["relative w-full rounded-2xl p-6 overflow-y-auto bg-slate-950 border border-slate-800 shadow-[0_0_80px_rgba(99,211,180,0.10)]", wide ? "max-w-3xl" : "max-w-lg"].join(" ")} style={{ maxHeight: "90vh" }}>
-        <h3 className="font-display text-lg text-emerald-400 mb-5">{title}</h3>
+      <div className={["relative w-full rounded-2xl p-6 overflow-y-auto bg-white border border-slate-200 shadow-[0_0_80px_rgba(198,1,23,0.10)]", wide ? "max-w-3xl" : "max-w-lg"].join(" ")} style={{ maxHeight: "90vh" }}>
+        <h3 className="font-display text-lg text-primary mb-5">{title}</h3>
         {children}
-        <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors flex items-center justify-center text-sm cursor-pointer border-0">
+        <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors flex items-center justify-center text-sm cursor-pointer border-0">
           ✕
         </button>
       </div>

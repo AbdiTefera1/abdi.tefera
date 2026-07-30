@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${dmSerif.variable} ${sora.variable}`}>
-      <body className="bg-[#080a10] font-body antialiased text-slate-300">
+      <body className="bg-bgbase font-body antialiased text-slate-700">
         <PortfolioProvider>
           {children}
         </PortfolioProvider>

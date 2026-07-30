@@ -29,8 +29,8 @@ interface FieldProps {
 
 export function Field({ label, value, onChange, multiline, rows, select, placeholder }: FieldProps) {
   const base =
-    "w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1.5 " +
-    "transition-all focus:outline-none focus:border-emerald-400/60 focus:ring-1 focus:ring-emerald-400/20";
+    "w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 mt-1.5 " +
+    "transition-all focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20";
 
   return (
     <div className="mb-3.5">
@@ -118,9 +118,9 @@ export function ListEditor<T extends { id: number }>({
         {items.map((item) => (
           <div
             key={item.id}
-            className="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5"
+            className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5"
           >
-            <span className="text-sm text-slate-200 truncate">{String(item[labelKey])}</span>
+            <span className="text-sm text-slate-700 truncate">{String(item[labelKey])}</span>
             <div className="flex gap-2 ml-3 shrink-0">
               <Btn small variant="ghost" onClick={() => openEdit(item)}>Edit</Btn>
               <Btn small variant="danger" onClick={() => handleDelete(item.id)}>Delete</Btn>
@@ -212,7 +212,7 @@ export function HeroEditor({
         <Btn onClick={handleSave} className={busy ? "opacity-60 pointer-events-none" : ""}>
           {busy ? "Saving…" : "Save Changes"}
         </Btn>
-        {saved && <span className="text-xs text-emerald-400 font-semibold">✓ Saved!</span>}
+        {saved && <span className="text-xs text-primary font-semibold">✓ Saved!</span>}
       </div>
     </div>
   );

@@ -37,10 +37,10 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
                   "text-xs px-3.5 py-1.5 rounded-full font-medium border transition-all duration-200 cursor-pointer",
                   active
                     ? "border-current"
-                    : "border-transparent bg-white/4 text-slate-500 hover:text-slate-300",
+                    : "border-transparent bg-slate-100 text-slate-500 hover:text-slate-900",
                 ].join(" ")}
                 style={active && cfg ? { color: cfg.color, background: cfg.bg, borderColor: `${cfg.color}40` }
-                  : active ? { color: "#63d3b4", background: "rgba(99,211,180,0.12)", borderColor: "rgba(99,211,180,0.4)" }
+                  : active ? { color: "#c60117", background: "rgba(198,1,23,0.12)", borderColor: "rgba(198,1,23,0.4)" }
                   : undefined}
               >
                 {cfg ? `${cfg.icon} ` : ""}{c}
@@ -53,7 +53,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search posts…"
-            className="text-sm px-4 py-1.5 pr-8 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 placeholder-slate-600 w-48 focus:outline-none focus:border-emerald-400/50"
+            className="text-sm px-4 py-1.5 pr-8 rounded-xl bg-white border border-slate-200 text-slate-700 placeholder-slate-400 w-48 focus:outline-none focus:border-primary/50"
           />
           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">⌕</span>
         </div>
@@ -67,7 +67,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
       {featured && (
         <Link href={`/blog/${featured.id}`} className="no-underline block mb-6">
           <div
-            className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-current transition-all duration-200 cursor-pointer"
+            className="rounded-2xl overflow-hidden bg-white border border-slate-200 hover:border-current transition-all duration-200 cursor-pointer"
             style={{ "--hover-color": CATEGORIES[featured.category].color } as React.CSSProperties}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = CATEGORIES[featured.category].color + "30"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = ""; }}
@@ -78,7 +78,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
                 <CategoryBadge cat={featured.category} />
                 <span className="text-[11px] text-slate-600 font-bold uppercase tracking-wider">Featured</span>
               </div>
-              <h2 className="font-display text-2xl md:text-3xl text-slate-100 leading-snug mb-3 max-w-2xl">
+              <h2 className="font-display text-2xl md:text-3xl text-slate-900 leading-snug mb-3 max-w-2xl">
                 {featured.title}
               </h2>
               <p className="text-sm text-slate-500 leading-relaxed mb-5 max-w-xl">{featured.excerpt}</p>
@@ -104,7 +104,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
             return (
               <Link key={post.id} href={`/blog/${post.id}`} className="no-underline">
                 <div
-                  className="flex rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 h-full transition-all duration-200"
+                  className="flex rounded-2xl overflow-hidden bg-white border border-slate-200 h-full transition-all duration-200"
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.borderColor = cfg.color + "30"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.borderColor = ""; }}
                 >
@@ -114,7 +114,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
                       <CategoryBadge cat={post.category} small />
                       <span className="text-xs text-slate-600 ml-auto">{post.readTime}</span>
                     </div>
-                    <h3 className="font-display text-[15px] text-slate-200 leading-snug mb-2 flex-1">{post.title}</h3>
+                    <h3 className="font-display text-[15px] text-slate-900 leading-snug mb-2 flex-1">{post.title}</h3>
                     <p className="text-xs text-slate-500 leading-relaxed mb-3 line-clamp-3">{post.excerpt}</p>
                     <div className="flex justify-between items-center mt-auto">
                       <span className="text-xs text-slate-600">{post.date}</span>

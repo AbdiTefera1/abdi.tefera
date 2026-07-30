@@ -14,9 +14,9 @@ export default function BlogPostPage() {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#06080f] flex items-center justify-center text-slate-500 flex-col gap-4">
+      <div className="min-h-screen bg-bgbase flex items-center justify-center text-slate-600 flex-col gap-4">
         <p className="text-lg">Post not found.</p>
-        <Link href="/blog" className="text-sm text-emerald-400 no-underline hover:underline">← Back to Blog</Link>
+        <Link href="/blog" className="text-sm text-primary no-underline hover:underline">← Back to Blog</Link>
       </div>
     );
   }
@@ -25,11 +25,7 @@ export default function BlogPostPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#06080f] text-slate-300"
-      style={{
-        backgroundImage: "linear-gradient(rgba(99,211,180,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(99,211,180,0.025) 1px,transparent 1px)",
-        backgroundSize: "80px 80px",
-      }}
+      className="min-h-screen bg-bgbase text-slate-300"
     >
       <PostReader post={post} />
     </div>
